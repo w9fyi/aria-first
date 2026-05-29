@@ -115,6 +115,15 @@ technology will actually experience. The
 on the demo site are there because that is the layer everyone skips — and it is
 the only layer that tells you whether the thing works.
 
+I also built the other half of this argument as a working tool:
+**[a11y-fact-check](https://github.com/w9fyi/a11y-fact-check)**
+([live](https://w9fyi.github.io/a11y-fact-check/)). Paste any AI-generated
+accessibility answer and it asks Claude — steered by exactly the perspective
+described above — whether the advice actually works for a screen-reader user, or
+just looks right to an automated checker. It is an accessibility eval you can run
+by hand, and a small demonstration of what putting an assistive-technology user
+in the loop produces.
+
 ## Who I am
 
 Justin Mann. I'm a totally blind software engineer in Austin, Texas. I've built
