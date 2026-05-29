@@ -1,0 +1,5 @@
+/*
+ * The live regions themselves are visually hidden (.visually-hidden from the
+ * global stylesheet). This file is intentionally minimal — the announcer has
+ * no visual presence. Visible notification styling lives in Toaster.css.
+ */

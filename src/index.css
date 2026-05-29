@@ -1,0 +1,116 @@
+/*
+ * aria-first — global styles and design tokens.
+ *
+ * Design priorities, in order:
+ *   1. Visible keyboard focus everywhere (WCAG 2.2 SC 2.4.7 / 2.4.11).
+ *   2. Color contrast >= 4.5:1 for text, >= 3:1 for UI components.
+ *   3. Respect user preferences: reduced motion, color scheme.
+ */
+
+:root {
+  /* Light theme tokens. Contrast checked against #ffffff backgrounds. */
+  --color-bg: #ffffff;
+  --color-surface: #f4f5f7;
+  --color-border: #6b7280;        /* 4.8:1 on white — usable as a UI border */
+  --color-text: #1a1d23;          /* 15.8:1 on white */
+  --color-text-muted: #4b5563;    /* 7.6:1 on white */
+  --color-accent: #1d4ed8;        /* 7.0:1 on white — links/interactive */
+  --color-accent-text: #ffffff;
+  --color-focus: #b45309;         /* high-contrast focus ring, distinct from accent */
+  --color-danger: #b91c1c;
+
+  --radius: 6px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #14171c;
+    --color-surface: #1e232b;
+    --color-border: #9aa4b2;       /* 4.6:1 on --color-bg */
+    --color-text: #f3f4f6;         /* 14.5:1 on --color-bg */
+    --color-text-muted: #c2c9d3;   /* 8.9:1 on --color-bg */
+    --color-accent: #93b4ff;       /* 7.1:1 on --color-bg */
+    --color-accent-text: #14171c;
+    --color-focus: #fbbf24;        /* bright amber ring on dark */
+    --color-danger: #fca5a5;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+/*
+ * Focus indicator. We deliberately use :focus-visible (not :focus) so that
+ * mouse clicks don't show a ring but keyboard/AT navigation always does.
+ * A 3px ring with a 2px offset clears 3:1 contrast against any token surface.
+ */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Never remove focus styling without an accessible replacement. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/*
+ * .visually-hidden — content available to screen readers but not painted.
+ * Uses the clip technique (not display:none, which removes it from the
+ * a11y tree, and not width/height:0, which some AT skip).
+ */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

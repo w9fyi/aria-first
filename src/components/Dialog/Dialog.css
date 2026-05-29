@@ -1,0 +1,37 @@
+.af-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.af-dialog {
+  width: min(32rem, 100%);
+  max-height: calc(100vh - 2 * var(--space-4));
+  overflow: auto;
+  padding: var(--space-4);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.af-dialog__title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+}
+
+.af-dialog__description {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.af-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

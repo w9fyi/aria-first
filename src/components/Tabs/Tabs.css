@@ -1,0 +1,28 @@
+.af-tabs__list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.af-tabs__tab {
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.af-tabs__tab:hover {
+  color: var(--color-text);
+}
+
+.af-tabs__tab[aria-selected='true'] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.af-tabs__panel {
+  padding: var(--space-3) 0;
+}
